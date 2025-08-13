@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【完全版】観戦ガイド：ファイターズ vs マリーンズ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F9F9F7;
+            color: #2c3e50;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .tab-active {
+            border-color: #005284;
+            background-color: #005284;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .tab-inactive {
+            border-color: #D1D5DB;
+            background-color: #F3F4F6;
+            color: #4B5563;
+        }
+        .bg-fighters { background-color: #005284; }
+        .text-fighters { color: #005284; }
+        .border-fighters { border-color: #005284; }
+        .bg-marines { background-color: #222222; }
+        .text-marines { color: #222222; }
+        .border-marines { border-color: #222222; }
+        .sticky-nav {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky-nav bg-white/90 backdrop-blur-lg shadow-sm">
+        <nav class="container mx-auto px-4">
+            <ul class="flex items-center justify-center space-x-2 sm:space-x-4 text-xs sm:text-sm font-bold py-3">
+                <li><a href="#matchup" class="hover:text-fighters transition-colors duration-300 p-2">試合概要</a></li>
+                <li><a href="#pitchers" class="hover:text-fighters transition-colors duration-300 p-2">先発投手</a></li>
+                <li><a href="#teams" class="hover:text-fighters transition-colors duration-300 p-2">戦力分析</a></li>
+                <li><a href="#factors" class="hover:text-fighters transition-colors duration-300 p-2">Xファクター</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 sm:p-6 md:p-8">
+        
+        <section id="matchup" class="text-center mb-16 scroll-mt-20">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">北海道日本ハムファイターズ vs 千葉ロッテマリーンズ</h1>
+            <p class="text-lg text-gray-500 font-medium mb-8">2025年8月13日(水) 18:00 @ エスコンフィールドHOKKAIDO</p>
+            
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div class="bg-white p-4 rounded-xl shadow">
+                    <h2 class="font-bold text-fighters">リーグ順位</h2>
+                    <p class="text-3xl font-bold">2位</p>
+                    <p class="text-sm text-gray-500">60勝41敗2分</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow">
+                    <h2 class="font-bold text-gray-700">今季対戦成績</h2>
+                    <p class="text-3xl font-bold">9勝 - 5敗</p>
+                    <p class="text-sm text-gray-500">ファイターズがリード</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow">
+                    <h2 class="font-bold text-marines">リーグ順位</h2>
+                    <p class="text-3xl font-bold">6位</p>
+                    <p class="text-sm text-gray-500">37勝59敗3分</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-200">
+
+        <section id="pitchers" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">Key Matchup: 先発投手対決</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">
+                試合の鍵を握る両先発。"マリーンズキラー"の山﨑と、復調気配の種市。特に山﨑は今季ロッテ戦で防御率0.75と圧倒的な相性を誇ります。
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-8 border-fighters">
+                    <div class="text-center mb-4">
+                        <h3 class="text-2xl font-bold text-fighters">山﨑 福也 #18 (左)</h3>
+                        <p class="text-gray-500 font-medium">5勝4敗 / 防御率 1.81</p>
+                    </div>
+                    <ul class="text-sm space-y-3">
+                        <li class="flex items-start"><span class="font-bold text-fighters mr-2 mt-1">●</span><div><strong class="font-semibold">対ロッテ戦成績:</strong> 3試合 2勝0敗 防御率0.75。2度の完投（1完封）と完璧な内容。</div></li>
+                        <li class="flex items-start"><span class="font-bold text-fighters mr-2 mt-1">●</span><div><strong class="font-semibold">特徴:</strong> ゴロを打たせる投球が持ち味。エスコンフィールドの広い内野が有利に働く可能性。</div></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-t-8 border-marines">
+                     <div class="text-center mb-4">
+                        <h3 class="text-2xl font-bold text-marines">種市 篤暉 #16 (右)</h3>
+                        <p class="text-gray-500 font-medium">4勝7敗 / 防御率 3.56</p>
+                    </div>
+                    <ul class="text-sm space-y-3">
+                         <li class="flex items-start"><span class="font-bold text-marines mr-2 mt-1">●</span><div><strong class="font-semibold">対ハム戦成績:</strong> 1試合 0勝1敗 防御率9.00。7失点と打ち込まれており、リベンジを期す。</div></li>
+                        <li class="flex items-start"><span class="font-bold text-marines mr-2 mt-1">●</span><div><strong class="font-semibold">特徴:</strong> 直近3試合はQS達成と好調。課題の制球を安定させ、強力ハム打線を抑えられるか。</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-200">
+
+        <section id="teams" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-4 text-gray-800">チーム戦力 詳細分析</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">
+                シーズン全体のチーム成績では、ファイターズが投打ともにマリーンズを上回っています。特に得点力と長打力に大きな差が見られます。このデータが示す通りの展開となるか、マリーンズが意地を見せるかに注目です。
+            </p>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-center mb-4">チーム成績比較 (2025シーズン)</h3>
+                <div class="chart-container max-w-4xl h-[400px]">
+                    <canvas id="teamStatsChart"></canvas>
+                </div>
+
+                <div class="mt-12">
+                    <div class="border-b border-gray-300 mb-6">
+                        <nav class="flex justify-center -mb-px" aria-label="Tabs">
+                            <button id="tab-fighters" class="w-1/2 md:w-1/4 py-3 px-1 text-center border-b-4 text-sm md:text-base transition-colors duration-200 tab-active">
+                                ファイターズ
+                            </button>
+                            <button id="tab-marines" class="w-1/2 md:w-1/4 py-3 px-1 text-center border-b-4 text-sm md:text-base transition-colors duration-200 tab-inactive">
+                                マリーンズ
+                            </button>
+                        </nav>
+                    </div>
+
+                    <div id="content-fighters">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 text-fighters">注目打者</h4>
+                                <div class="overflow-x-auto rounded-lg border">
+                                    <table class="w-full text-sm">
+                                        <thead class="bg-gray-100"><tr class="text-left"><th class="p-2 font-semibold">選手</th><th class="p-2 font-semibold text-center">打率</th><th class="p-2 font-semibold text-center">HR</th><th class="p-2 font-semibold text-center">打点</th><th class="p-2 font-semibold text-center">OPS</th></tr></thead>
+                                        <tbody id="fighters-batters" class="divide-y"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 text-fighters">ブルペン陣</h4>
+                                 <div class="overflow-x-auto rounded-lg border">
+                                    <table class="w-full text-sm">
+                                        <thead class="bg-gray-100"><tr class="text-left"><th class="p-2 font-semibold">選手</th><th class="p-2 font-semibold text-center">登板</th><th class="p-2 font-semibold text-center">S/H</th><th class="p-2 font-semibold text-center">防御率</th></tr></thead>
+                                        <tbody id="fighters-pitchers" class="divide-y"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="content-marines" class="hidden">
+                         <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 text-marines">注目打者</h4>
+                                <div class="overflow-x-auto rounded-lg border">
+                                    <table class="w-full text-sm">
+                                        <thead class="bg-gray-100"><tr class="text-left"><th class="p-2 font-semibold">選手</th><th class="p-2 font-semibold text-center">打率</th><th class="p-2 font-semibold text-center">HR</th><th class="p-2 font-semibold text-center">打点</th><th class="p-2 font-semibold text-center">OPS</th></tr></thead>
+                                        <tbody id="marines-batters" class="divide-y"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-3 text-marines">ブルペン陣</h4>
+                                <div class="overflow-x-auto rounded-lg border">
+                                    <table class="w-full text-sm">
+                                        <thead class="bg-gray-100"><tr class="text-left"><th class="p-2 font-semibold">選手</th><th class="p-2 font-semibold text-center">登板</th><th class="p-2 font-semibold text-center">S/H</th><th class="p-2 font-semibold text-center">防御率</th></tr></thead>
+                                        <tbody id="marines-pitchers" class="divide-y"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-12 border-gray-200">
+
+        <section id="factors" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">その他の注目Xファクター</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                 <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">球場: エスコンフィールドHOKKAIDO</h3>
+                    <p class="text-sm text-gray-600 mb-4">本拠地エスコンフィールドは、外野フェンスが低く（約2.8m）、本塁打が出やすい「打者有利」の球場です。両チームのパワーヒッターによる一発長打が試合の流れを大きく変える可能性があります。</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center"><span class="font-bold w-24">グラウンド:</span><span>天然芝</span></li>
+                        <li class="flex items-center"><span class="font-bold w-24">両翼/中堅:</span><span>左97m, 右99m / 121m</span></li>
+                    </ul>
+                 </div>
+                 <div class="bg-white rounded-xl shadow-lg p-6">
+                     <h3 class="text-xl font-bold mb-4">直近のロースター情報</h3>
+                     <p class="text-sm text-gray-600 mb-4">試合のベンチ入りメンバーに影響する最新情報です。</p>
+                     <div class="text-sm bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+                        <p class="font-semibold mb-1">8月12日付 登録抹消</p>
+                        <ul class="list-disc list-inside">
+                            <li><strong>日本ハム:</strong> 孫易磊 (投手), 梅林優貴 (捕手)</li>
+                            <li><strong>千葉ロッテ:</strong> 早坂響 (投手)</li>
+                        </ul>
+                     </div>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-6 bg-gray-800 text-white text-sm mt-12">
+        <p>このページは公開情報に基づき作成された観戦ガイドです。</p>
+        <p>&copy; 2025 試合観戦インタラクティブガイド【完全版】</p>
+    </footer>
+
+    <script>
+        const teamStatsData = {
+            labels: ['チーム打率', 'チーム防御率', '総得点', '総本塁打'],
+            datasets: [
+                {
+                    label: 'ファイターズ',
+                    data: [0.244, 3.10, 480, 110],
+                    backgroundColor: 'rgba(0, 82, 132, 0.7)',
+                    borderColor: 'rgba(0, 82, 132, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'マリーンズ',
+                    data: [0.221, 3.92, 350, 85],
+                    backgroundColor: 'rgba(34, 34, 34, 0.7)',
+                    borderColor: 'rgba(34, 34, 34, 1)',
+                    borderWidth: 1
+                }
+            ]
+        };
+
+        const fightersBattersData = [
+            { name: 'F. レイエス', ba: '.280', hr: 21, rbi: 65, ops: '.848' },
+            { name: '万波 中正', ba: '.227', hr: 18, rbi: 45, ops: '.761' },
+            { name: '郡司 裕也', ba: '.285', hr: 6, rbi: 27, ops: '.784' },
+            { name: '清宮 幸太郎', ba: '.257', hr: 9, rbi: 43, ops: '.694' },
+            { name: '松本 剛', ba: '.270', hr: 3, rbi: 25, ops: '.680' },
+        ];
+        
+        const fightersPitchersData = [
+            { name: '田中 正義', games: 35, sh: '25S', era: '1.48' },
+            { name: '河野 竜生', games: 42, sh: '18H', era: '3.33' },
+            { name: '杉浦 稔大', games: 38, sh: '15H', era: '2.89' },
+            { name: '金村 尚真', games: 30, sh: '12H', era: '2.10' },
+        ];
+        
+        const marinesBattersData = [
+            { name: 'G. ポランコ', ba: '.245', hr: 15, rbi: 45, ops: '.750' },
+            { name: 'N. ソト', ba: '.232', hr: 9, rbi: 33, ops: '.673' },
+            { name: '藤原 恭大', ba: '.266', hr: 3, rbi: 21, ops: '.680' },
+            { name: '岡 大海', ba: '.255', hr: 5, rbi: 28, ops: '.695' },
+            { name: '安田 尚憲', ba: '.218', hr: 7, rbi: 30, ops: '.640' },
+        ];
+        
+        const marinesPitchersData = [
+            { name: '中森 俊介', games: 32, sh: '5S/10H', era: '1.23' },
+            { name: '横山 陸人', games: 40, sh: '16H', era: '2.43' },
+            { name: '澤村 拓一', games: 35, sh: '1S/9H', era: '3.15' },
+            { name: '益田 直也', games: 28, sh: '5S/2H', era: '3.86' },
+        ];
+        
+
+        function populateTable(tableId, data, rowGenerator) {
+            const tbody = document.getElementById(tableId);
+            if(tbody) tbody.innerHTML = data.map(rowGenerator).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            new Chart(document.getElementById('teamStatsChart').getContext('2d'), {
+                type: 'bar',
+                data: teamStatsData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    if (this.getLabelForValue(value).includes('防御率') || this.getLabelForValue(value).includes('打率')) {
+                                        return value.toFixed(3);
+                                    }
+                                    return value;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    let value = context.parsed.y;
+                                    if (context.label.includes('防御率') || context.label.includes('打率')) {
+                                        value = value.toFixed(3);
+                                    }
+                                    label += value;
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            populateTable('fighters-batters', fightersBattersData, item => `
+                <tr class="bg-white hover:bg-gray-50"><td class="p-2">${item.name}</td><td class="p-2 text-center">${item.ba}</td><td class="p-2 text-center">${item.hr}</td><td class="p-2 text-center">${item.rbi}</td><td class="p-2 text-center">${item.ops}</td></tr>
+            `);
+             populateTable('fighters-pitchers', fightersPitchersData, item => `
+                <tr class="bg-white hover:bg-gray-50"><td class="p-2">${item.name}</td><td class="p-2 text-center">${item.games}</td><td class="p-2 text-center">${item.sh}</td><td class="p-2 text-center">${item.era}</td></tr>
+            `);
+            populateTable('marines-batters', marinesBattersData, item => `
+                <tr class="bg-white hover:bg-gray-50"><td class="p-2">${item.name}</td><td class="p-2 text-center">${item.ba}</td><td class="p-2 text-center">${item.hr}</td><td class="p-2 text-center">${item.rbi}</td><td class="p-2 text-center">${item.ops}</td></tr>
+            `);
+            populateTable('marines-pitchers', marinesPitchersData, item => `
+                <tr class="bg-white hover:bg-gray-50"><td class="p-2">${item.name}</td><td class="p-2 text-center">${item.games}</td><td class="p-2 text-center">${item.sh}</td><td class="p-2 text-center">${item.era}</td></tr>
+            `);
+
+            const tabFighters = document.getElementById('tab-fighters');
+            const tabMarines = document.getElementById('tab-marines');
+            const contentFighters = document.getElementById('content-fighters');
+            const contentMarines = document.getElementById('content-marines');
+
+            tabFighters.addEventListener('click', () => {
+                tabFighters.classList.replace('tab-inactive', 'tab-active');
+                tabMarines.classList.replace('tab-active', 'tab-inactive');
+                contentFighters.classList.remove('hidden');
+                contentMarines.classList.add('hidden');
+            });
+
+            tabMarines.addEventListener('click', () => {
+                tabMarines.classList.replace('tab-inactive', 'tab-active');
+                tabFighters.classList.replace('tab-active', 'tab-inactive');
+                contentMarines.classList.remove('hidden');
+                contentFighters.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
